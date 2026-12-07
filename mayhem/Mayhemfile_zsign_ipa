@@ -1,0 +1,11 @@
+project: savantenvs/zsign
+target: zsign_ipa
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/zsign_ipa/testsuite
+# The fuzzed file is the IPA (a zip): zsign extracts it, ad-hoc signs the app and re-archives it.
+# zsign_copyin runs it with `-t <private run dir>` and redirects `-o` there, so the extracted folder
+# and the output IPA are removed after every run, also after a failed unzip, a timeout or a crash.
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/bin/zsign_copyin -a -o out.ipa @@
+    timeout: 10

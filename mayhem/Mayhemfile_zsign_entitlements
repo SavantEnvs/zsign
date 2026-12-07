@@ -1,0 +1,13 @@
+project: savantenvs/zsign
+target: zsign_entitlements
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/zsign_entitlements/testsuite
+# The fuzzed file is the entitlements plist (-e, only read). The binary signed with it is the fixture
+# mayhem/demo-exec.macho (upstream's test/dylib/bin/demo2.dylib with its filetype set to MH_EXECUTE:
+# zsign embeds entitlements only into executables), which zsign_copyin copies to a private $TMPDIR file per run, so
+# the read-only image file is never written.
+# mayhem-lint: ok-image-path
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/bin/zsign_copyin -a -e @@ /mayhem/mayhem/demo-exec.macho
+    timeout: 10

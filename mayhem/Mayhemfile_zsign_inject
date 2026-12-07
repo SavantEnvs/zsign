@@ -1,0 +1,13 @@
+project: savantenvs/zsign
+target: zsign_inject
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/zsign_inject/testsuite
+# -l must name an existing, valid Mach-O dylib (zsign checks it with ZMachO::Init); it is only READ,
+# so the upstream fixture under the image dir is safe on a read-only mount.
+# mayhem-lint: ok-image-path
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/bin/zsign_copyin -a -w -l /mayhem/test/dylib/bin/demo2.dylib -D libobjc.A.dylib @@
+    timeout: 10
+    # Mach-O seeds are 51-68 KB; Mayhem's default max_length (8192) truncates them into inputs that all crash.
+    max_length: 131072

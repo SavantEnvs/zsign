@@ -1,0 +1,14 @@
+project: savantenvs/zsign
+target: zsign_provision
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/zsign_provision/testsuite
+# The fuzzed file is the provisioning profile (-m, a CMS-signed plist, only read). test.p12 (empty
+# password) holds a throwaway key + certificate issued by a throwaway CA, with that CA as its chain,
+# generated for this target (not a secret); the seed profile embeds the same certificate, so a valid
+# profile gets through ZSignAsset::Init, key/cert pairing and the CMS signing. It and the binary to sign (mayhem/demo-exec.macho: upstream's test/dylib/bin/demo2.dylib with
+# filetype MH_EXECUTE, since zsign embeds entitlements only into executables; copied to a private $TMPDIR file per run by zsign_copyin) are only read from the image.
+# mayhem-lint: ok-image-path
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/bin/zsign_copyin -k /mayhem/mayhem/zsign_provision/test.p12 -m @@ /mayhem/mayhem/demo-exec.macho
+    timeout: 10

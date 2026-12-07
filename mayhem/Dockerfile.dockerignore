@@ -1,0 +1,8 @@
+# Per-Dockerfile ignore for `docker build -f mayhem/Dockerfile .`. Keep the FULL repo incl. .git
+# (upstream's Makefile lives under build/linux/, so build/ must NOT be ignored).
+mayhem/out/
+.build/
+bin/zsign*
+*.o
+.DS_Store
+*.swp

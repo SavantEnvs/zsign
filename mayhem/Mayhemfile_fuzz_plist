@@ -1,0 +1,9 @@
+project: savantenvs/zsign
+target: fuzz_plist
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_plist/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_plist
+    libfuzzer: true
+    timeout: 10

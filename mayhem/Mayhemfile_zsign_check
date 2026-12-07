@@ -1,0 +1,10 @@
+project: savantenvs/zsign
+target: zsign_check
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/zsign_check/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/bin/zsign -C @@
+    timeout: 10
+    # Mach-O seeds are 51-68 KB; Mayhem's default max_length (8192) truncates them into inputs that all crash.
+    max_length: 131072
